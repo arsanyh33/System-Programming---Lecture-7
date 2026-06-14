@@ -1,0 +1,1078 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lecture 7 - Summary + Review</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Exo+2:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#080c18;
+  --blue:#6c63ff;
+  --green:#22d3a5;
+  --red:#f43f5e;
+  --yellow:#fde047;
+  --purple:#a78bfa;
+  --orange:#fb923c;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html,body{
+  background:var(--bg);
+  font-family:'Cairo','Exo 2',sans-serif;
+  color:#e8eaf6;
+  overflow-x:hidden;
+  height:100%;
+}
+::-webkit-scrollbar{width:10px;}
+::-webkit-scrollbar-track{background:#0d1326;}
+::-webkit-scrollbar-thumb{background:#2a3358;border-radius:10px;}
+::-webkit-scrollbar-thumb:hover{background:var(--blue);}
+
+#stars{
+  position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;
+}
+
+.screen{
+  position:fixed;top:0;left:0;width:100%;height:100%;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:24px;z-index:1;
+  opacity:1;transform:translateY(0) scale(1);
+  transition:opacity .5s cubic-bezier(.4,0,.2,1), transform .5s cubic-bezier(.4,0,.2,1);
+  overflow-y:auto;
+}
+.screen.hidden{
+  opacity:0;pointer-events:none;transform:translateY(30px) scale(.98);
+}
+
+/* ===================== SCREEN 1 - HOME ===================== */
+.home-wrap{display:flex;flex-direction:column;align-items:center;text-align:center;max-width:700px;width:100%;}
+.logo{
+  width:90px;height:90px;border-radius:22px;
+  background:linear-gradient(135deg,var(--blue),var(--purple));
+  display:flex;align-items:center;justify-content:center;
+  font-size:42px;margin-bottom:20px;
+  box-shadow:0 0 40px rgba(108,99,255,.5);
+  animation:sway 3s ease-in-out infinite;
+}
+@keyframes sway{
+  0%,100%{transform:rotate(-6deg) scale(1);}
+  50%{transform:rotate(6deg) scale(1.05);}
+}
+.home-wrap h1{font-size:28px;font-weight:800;color:#fff;margin-bottom:6px;}
+.home-wrap h2{font-size:18px;font-weight:700;color:var(--green);margin-bottom:4px;}
+.home-wrap h3{font-size:14px;font-weight:600;color:var(--blue);margin-bottom:30px;opacity:.85;}
+
+.cards-row{display:flex;gap:18px;flex-wrap:wrap;justify-content:center;margin-bottom:30px;width:100%;}
+.choice-card{
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(255,255,255,.08);
+  border-radius:18px;padding:26px 20px;width:190px;
+  cursor:pointer;transition:all .35s cubic-bezier(.4,0,.2,1);
+  display:flex;flex-direction:column;align-items:center;gap:10px;
+}
+.choice-card:hover{
+  transform:translateY(-8px) scale(1.03);
+  border-color:var(--blue);
+  box-shadow:0 10px 30px rgba(108,99,255,.25);
+  background:rgba(108,99,255,.08);
+}
+.choice-card .ic{font-size:40px;}
+.choice-card .title{font-weight:800;font-size:16px;color:#fff;}
+.choice-card .desc{font-size:12px;color:#9aa3c4;}
+
+.footer-stats{display:flex;gap:30px;color:#7d87b3;font-size:13px;font-weight:600;}
+.footer-stats span b{color:var(--yellow);font-size:16px;}
+
+/* ===================== SCREEN 2 - MAP ===================== */
+.map-wrap{max-width:900px;width:100%;}
+.back-btn{
+  position:fixed;top:20px;right:20px;
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);
+  color:#fff;padding:10px 18px;border-radius:12px;cursor:pointer;
+  font-family:inherit;font-weight:700;font-size:14px;
+  transition:all .3s;z-index:5;
+}
+.back-btn:hover{background:var(--blue);border-color:var(--blue);}
+.map-title{text-align:center;font-size:24px;font-weight:800;color:#fff;margin-bottom:24px;margin-top:30px;}
+.map-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:18px;width:100%;
+}
+.topic-card{
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(255,255,255,.08);
+  border-radius:18px;padding:22px;cursor:pointer;
+  display:flex;flex-direction:column;gap:10px;
+  opacity:0;transform:translateY(25px);
+  transition:transform .35s cubic-bezier(.4,0,.2,1), box-shadow .35s, border-color .35s, background .35s;
+  animation:cardIn .5s cubic-bezier(.4,0,.2,1) forwards;
+}
+@keyframes cardIn{to{opacity:1;transform:translateY(0);}}
+.topic-card:hover{
+  transform:translateY(-6px) scale(1.02);
+  box-shadow:0 10px 28px rgba(0,0,0,.4);
+}
+.topic-card .top-row{display:flex;align-items:center;justify-content:space-between;}
+.topic-card .num{
+  font-size:13px;font-weight:800;color:#7d87b3;
+  background:rgba(255,255,255,.06);padding:4px 10px;border-radius:8px;
+}
+.topic-card .ic{font-size:34px;}
+.topic-card .name{font-size:17px;font-weight:800;}
+.topic-card .qc{font-size:12px;color:#9aa3c4;font-weight:600;}
+
+/* ===================== SCREEN 3 - STUDY ===================== */
+.study-wrap{max-width:760px;width:100%;padding-bottom:40px;}
+.study-header{
+  display:flex;align-items:center;gap:14px;margin-bottom:24px;margin-top:50px;
+  padding-bottom:16px;border-bottom:1px solid rgba(255,255,255,.08);
+}
+.study-header .ic{font-size:38px;}
+.study-header .name{font-size:22px;font-weight:800;}
+.study-header .qc{font-size:13px;color:#9aa3c4;font-weight:600;margin-top:2px;}
+
+.kp-card{
+  background:rgba(255,255,255,.035);
+  border:1px solid rgba(255,255,255,.07);
+  border-right:4px solid var(--blue);
+  border-radius:14px;padding:16px 18px;margin-bottom:14px;
+  opacity:0;transform:translateX(40px);
+  animation:slideInRight .45s cubic-bezier(.4,0,.2,1) forwards;
+  display:flex;gap:14px;align-items:flex-start;
+}
+@keyframes slideInRight{to{opacity:1;transform:translateX(0);}}
+.kp-card .ic{font-size:24px;flex-shrink:0;}
+.kp-card .label{font-weight:800;font-size:15px;margin-bottom:6px;color:#fff;}
+.kp-card .text{font-size:14px;line-height:1.9;color:#cdd2e8;}
+.hl{font-weight:800;padding:1px 5px;border-radius:5px;}
+.hl-y{color:var(--yellow);background:rgba(253,224,71,.1);}
+.hl-g{color:var(--green);background:rgba(34,211,165,.1);}
+.hl-r{color:var(--red);background:rgba(244,63,94,.1);}
+.hl-b{color:var(--blue);background:rgba(108,99,255,.1);}
+
+.extra-table{
+  width:100%;border-collapse:collapse;margin:20px 0;
+  border-radius:12px;overflow:hidden;
+  opacity:0;animation:fadeUp .5s cubic-bezier(.4,0,.2,1) forwards;
+  animation-delay:.3s;
+}
+@keyframes fadeUp{from{opacity:0;transform:translateY(15px);}to{opacity:1;transform:translateY(0);}}
+.extra-table th,.extra-table td{
+  padding:12px 14px;text-align:right;font-size:13px;
+  border-bottom:1px solid rgba(255,255,255,.07);
+}
+.extra-table th{background:rgba(108,99,255,.15);font-weight:800;color:#fff;}
+.extra-table tr:nth-child(even) td{background:rgba(255,255,255,.02);}
+.extra-table td{color:#cdd2e8;}
+
+.basmoga-box{
+  background:rgba(253,224,71,.08);
+  border:1px solid rgba(253,224,71,.25);
+  border-radius:14px;padding:18px 20px;margin:24px 0;
+  opacity:0;animation:fadeUp .5s cubic-bezier(.4,0,.2,1) forwards;
+  animation-delay:.5s;
+}
+.basmoga-box .bh{display:flex;align-items:center;gap:8px;font-weight:800;color:var(--yellow);margin-bottom:10px;font-size:15px;}
+.basmoga-box ul{list-style:none;display:flex;flex-direction:column;gap:8px;}
+.basmoga-box li{font-size:13.5px;line-height:1.8;color:#f1e9c8;padding-right:18px;position:relative;}
+.basmoga-box li::before{content:'👆';position:absolute;right:0;}
+
+.study-actions{display:flex;gap:14px;justify-content:center;margin-top:10px;flex-wrap:wrap;}
+
+/* ===================== BUTTONS ===================== */
+.btn{
+  font-family:inherit;font-weight:800;font-size:14px;
+  padding:13px 26px;border-radius:14px;border:none;cursor:pointer;
+  transition:all .3s cubic-bezier(.4,0,.2,1);
+}
+.btn-primary{
+  background:linear-gradient(135deg,var(--blue),var(--purple));color:#fff;
+  box-shadow:0 6px 20px rgba(108,99,255,.35);
+}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(108,99,255,.5);}
+.btn-secondary{
+  background:rgba(255,255,255,.05);color:#fff;border:1px solid rgba(255,255,255,.12);
+}
+.btn-secondary:hover{background:rgba(255,255,255,.1);transform:translateY(-3px);}
+
+/* ===================== SCREEN 4 - QUIZ ===================== */
+.quiz-wrap{max-width:680px;width:100%;}
+.quiz-top{
+  position:fixed;top:0;left:0;width:100%;padding:18px 24px;
+  display:flex;align-items:center;gap:14px;z-index:4;
+  background:linear-gradient(180deg,rgba(8,12,24,.95),rgba(8,12,24,0));
+}
+.exit-btn{
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);
+  color:#fff;width:38px;height:38px;border-radius:10px;cursor:pointer;
+  font-size:16px;flex-shrink:0;transition:all .3s;
+  display:flex;align-items:center;justify-content:center;
+}
+.exit-btn:hover{background:var(--red);border-color:var(--red);}
+.progress-bar-bg{
+  flex:1;height:8px;background:rgba(255,255,255,.08);border-radius:10px;overflow:hidden;
+}
+.progress-bar-fill{
+  height:100%;background:linear-gradient(90deg,var(--blue),var(--purple));
+  border-radius:10px;transition:width .4s cubic-bezier(.4,0,.2,1);width:0%;
+}
+.topic-badge{
+  font-size:12px;font-weight:800;padding:6px 14px;border-radius:10px;
+  background:rgba(255,255,255,.07);white-space:nowrap;flex-shrink:0;
+}
+.score-badge{
+  font-size:13px;font-weight:800;color:var(--green);flex-shrink:0;
+  background:rgba(34,211,165,.1);padding:6px 14px;border-radius:10px;
+}
+
+.q-card{
+  width:100%;margin-top:90px;
+  opacity:0;transform:translateX(50px);
+  animation:slideInRight .4s cubic-bezier(.4,0,.2,1) forwards;
+}
+.q-pill{
+  display:inline-block;font-size:12px;font-weight:800;
+  padding:6px 16px;border-radius:20px;margin-bottom:18px;
+  background:rgba(108,99,255,.15);color:var(--blue);border:1px solid rgba(108,99,255,.3);
+}
+.q-text{font-size:19px;font-weight:800;line-height:1.7;color:#fff;margin-bottom:24px;direction:ltr;text-align:left;}
+.q-text code{
+  background:rgba(255,255,255,.06);padding:2px 8px;border-radius:6px;
+  font-family:'Courier New',monospace;font-size:.9em;color:var(--green);
+}
+.options{display:flex;flex-direction:column;gap:12px;}
+.option{
+  display:flex;align-items:center;gap:14px;
+  background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.08);
+  border-radius:14px;padding:14px 18px;cursor:pointer;
+  transition:all .25s cubic-bezier(.4,0,.2,1);font-size:14px;line-height:1.6;
+  direction:ltr;text-align:left;
+}
+.option:hover:not(.disabled){background:rgba(108,99,255,.08);border-color:var(--blue);transform:translateX(4px);}
+.option .opt-letter{
+  width:32px;height:32px;border-radius:9px;flex-shrink:0;
+  background:rgba(255,255,255,.06);
+  display:flex;align-items:center;justify-content:center;
+  font-weight:800;font-size:14px;
+}
+.option.correct{
+  background:rgba(34,211,165,.15);border-color:var(--green);
+}
+.option.correct .opt-letter{background:var(--green);color:#08321f;}
+.option.wrong{
+  background:rgba(244,63,94,.15);border-color:var(--red);
+  animation:shake .4s cubic-bezier(.4,0,.2,1);
+}
+.option.wrong .opt-letter{background:var(--red);color:#fff;}
+.option.disabled{cursor:default;}
+@keyframes shake{
+  0%,100%{transform:translateX(0);}
+  20%{transform:translateX(-8px);}
+  40%{transform:translateX(8px);}
+  60%{transform:translateX(-5px);}
+  80%{transform:translateX(5px);}
+}
+
+.flash-popup{
+  position:fixed;top:50%;left:50%;transform:translate(-50%,-50%) scale(.5);
+  font-size:28px;font-weight:800;padding:20px 50px;border-radius:20px;
+  z-index:50;opacity:0;pointer-events:none;
+  transition:all .35s cubic-bezier(.4,0,.2,1);
+}
+.flash-popup.show{opacity:1;transform:translate(-50%,-50%) scale(1);}
+.flash-popup.correct{background:rgba(34,211,165,.95);color:#08321f;box-shadow:0 0 50px rgba(34,211,165,.6);}
+.flash-popup.wrong{background:rgba(244,63,94,.95);color:#fff;box-shadow:0 0 50px rgba(244,63,94,.6);}
+
+.quiz-basmoga{
+  background:rgba(253,224,71,.08);border:1px solid rgba(253,224,71,.25);
+  border-radius:14px;padding:16px 18px;margin-top:18px;
+  display:none;
+  opacity:0;transform:translateY(10px);
+  transition:all .4s cubic-bezier(.4,0,.2,1);
+}
+.quiz-basmoga.show{display:block;opacity:1;transform:translateY(0);}
+.quiz-basmoga .bh{display:flex;align-items:center;gap:8px;font-weight:800;color:var(--yellow);margin-bottom:8px;font-size:14px;}
+.quiz-basmoga p{font-size:13.5px;line-height:1.8;color:#f1e9c8;}
+
+.next-btn-wrap{display:flex;justify-content:center;margin-top:24px;height:60px;}
+.next-btn{
+  opacity:0;transform:translateY(15px);pointer-events:none;
+  transition:all .35s cubic-bezier(.4,0,.2,1);
+}
+.next-btn.show{opacity:1;transform:translateY(0);pointer-events:auto;}
+
+.section-transition{
+  position:fixed;top:0;left:0;width:100%;height:100%;
+  background:rgba(8,12,24,.97);z-index:60;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  opacity:0;pointer-events:none;transition:opacity .5s cubic-bezier(.4,0,.2,1);
+}
+.section-transition.show{opacity:1;pointer-events:auto;}
+.section-transition .st-ic{
+  font-size:70px;margin-bottom:20px;
+  opacity:0;transform:scale(.5);
+  transition:all .5s cubic-bezier(.4,0,.2,1) .15s;
+}
+.section-transition.show .st-ic{opacity:1;transform:scale(1);}
+.section-transition .st-name{
+  font-size:26px;font-weight:800;color:#fff;
+  opacity:0;transform:translateY(20px);
+  transition:all .5s cubic-bezier(.4,0,.2,1) .3s;
+}
+.section-transition.show .st-name{opacity:1;transform:translateY(0);}
+.section-transition .st-sub{
+  font-size:13px;color:#9aa3c4;margin-top:8px;font-weight:600;
+  opacity:0;transition:all .5s cubic-bezier(.4,0,.2,1) .4s;
+}
+.section-transition.show .st-sub{opacity:1;}
+
+/* ===================== SCREEN 5 - RESULTS ===================== */
+.results-wrap{max-width:500px;width:100%;text-align:center;}
+.result-emoji{font-size:90px;margin-bottom:10px;animation:bounceBig 1s cubic-bezier(.4,0,.2,1) infinite;}
+@keyframes bounceBig{
+  0%,100%{transform:translateY(0);}
+  50%{transform:translateY(-22px);}
+}
+.result-score{font-size:64px;font-weight:800;color:var(--green);margin:10px 0;}
+.result-pct{font-size:20px;font-weight:700;color:#9aa3c4;margin-bottom:14px;}
+.result-msg{font-size:24px;font-weight:800;color:#fff;margin-bottom:28px;}
+.result-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:30px;
+}
+.result-cell{
+  background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);
+  border-radius:14px;padding:16px 8px;
+}
+.result-cell .val{font-size:24px;font-weight:800;}
+.result-cell .lbl{font-size:11px;color:#9aa3c4;margin-top:4px;font-weight:600;}
+.rc-green .val{color:var(--green);}
+.rc-red .val{color:var(--red);}
+.rc-yellow .val{color:var(--yellow);}
+
+.confetti{
+  position:fixed;top:-20px;width:10px;height:18px;z-index:55;
+  pointer-events:none;border-radius:2px;
+  animation:fall linear forwards;
+}
+@keyframes fall{
+  to{transform:translateY(110vh) rotate(720deg);opacity:.3;}
+}
+
+@media (max-width:600px){
+  .cards-row{gap:12px;}
+  .choice-card{width:140px;padding:18px 12px;}
+  .choice-card .ic{font-size:32px;}
+  .choice-card .title{font-size:13px;}
+  .choice-card .desc{font-size:11px;}
+  .home-wrap h1{font-size:22px;}
+  .q-text{font-size:16px;}
+  .result-emoji{font-size:70px;}
+  .result-score{font-size:48px;}
+  .map-grid{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<canvas id="stars"></canvas>
+
+<!-- ===================== SCREEN 1: HOME ===================== -->
+<div class="screen" id="screen-home">
+  <div class="home-wrap">
+    <div class="logo">🌳</div>
+    <h1>SYSTEM PROGRAMMING</h1>
+    <h2>Lecture 7 — Summary + Review</h2>
+    <h3>Lecture 7 – البصموجة</h3>
+
+    <div class="cards-row">
+      <div class="choice-card" onclick="goTo('screen-map')">
+        <div class="ic">🗺️</div>
+        <div class="title">خريطة المواضيع</div>
+        <div class="desc">استعرض كل المواضيع</div>
+      </div>
+      <div class="choice-card" onclick="startFullQuiz()">
+        <div class="ic">🎯</div>
+        <div class="title">الكويز الكامل</div>
+        <div class="desc">جاوب على كل الأسئلة</div>
+      </div>
+      <div class="choice-card" onclick="openQuickSummary()">
+        <div class="ic">⚡</div>
+        <div class="title">ملخص سريع</div>
+        <div class="desc">كل البصموجات في مكان واحد</div>
+      </div>
+    </div>
+
+    <div class="footer-stats">
+      <span><b id="stat-questions">17</b> سؤال</span>
+      <span><b id="stat-topics">4</b> مواضيع</span>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== SCREEN 2: MAP ===================== -->
+<div class="screen hidden" id="screen-map">
+  <button class="back-btn" onclick="goTo('screen-home')">🏠 الرئيسية</button>
+  <div class="map-wrap">
+    <div class="map-title">🗺️ خريطة المواضيع</div>
+    <div class="map-grid" id="map-grid"></div>
+  </div>
+</div>
+
+<!-- ===================== SCREEN 3: STUDY ===================== -->
+<div class="screen hidden" id="screen-study">
+  <button class="back-btn" onclick="goTo('screen-map')">🗺️ الخريطة</button>
+  <div class="study-wrap" id="study-content"></div>
+</div>
+
+<!-- ===================== SCREEN 4: QUIZ ===================== -->
+<div class="screen hidden" id="screen-quiz">
+  <div class="quiz-top">
+    <button class="exit-btn" onclick="exitQuiz()">✕</button>
+    <div class="progress-bar-bg"><div class="progress-bar-fill" id="progress-fill"></div></div>
+    <div class="topic-badge" id="topic-badge">—</div>
+    <div class="score-badge">⭐ <span id="score-display">0</span></div>
+  </div>
+  <div class="quiz-wrap">
+    <div id="q-card-container"></div>
+  </div>
+  <div class="flash-popup" id="flash-popup"></div>
+  <div class="section-transition" id="section-transition">
+    <div class="st-ic" id="st-ic">🟦</div>
+    <div class="st-name" id="st-name">Topic</div>
+    <div class="st-sub">يبدأ الموضوع الجديد...</div>
+  </div>
+</div>
+
+<!-- ===================== SCREEN 5: RESULTS ===================== -->
+<div class="screen hidden" id="screen-results">
+  <div class="results-wrap">
+    <div class="result-emoji" id="result-emoji">🏆</div>
+    <div class="result-score" id="result-score">0/17</div>
+    <div class="result-pct" id="result-pct">0%</div>
+    <div class="result-msg" id="result-msg">PERFECT! 🏆</div>
+    <div class="result-grid">
+      <div class="result-cell rc-green"><div class="val" id="rc-correct">0</div><div class="lbl">صح</div></div>
+      <div class="result-cell rc-red"><div class="val" id="rc-wrong">0</div><div class="lbl">غلط</div></div>
+      <div class="result-cell rc-yellow"><div class="val" id="rc-pct">0%</div><div class="lbl">النسبة</div></div>
+    </div>
+    <div class="study-actions">
+      <button class="btn btn-primary" onclick="retryQuiz()">🔄 تاني من الأول</button>
+      <button class="btn btn-secondary" onclick="goTo('screen-home')">🏠 الرئيسية</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ===================== DATA ===================== */
+const topics = [
+  {
+    name: 'Dangling-Else Problem',
+    icon: '🟦',
+    color: '#6c63ff',
+    qCount: 4,
+    keyPoints: [
+      { icon:'🔴', label:'المشكلة', text:'<span class="hl hl-r">Dangling-else</span> بتحصل لما الـ <span class="hl hl-b">if</span> مالوش <span class="hl hl-y">else</span> واضح يتبع له — يعني لو عندك if جوه if وفيه else واحد بس، مش واضح الـ else ده تابع لإيه!' },
+      { icon:'🟢', label:'الحل الأول: FORTRAN', text:'بتستخدم <span class="hl hl-g">Bracketing Keywords</span>: كل <span class="hl hl-b">if</span> له <span class="hl hl-b">end if</span> يقفله، فمفيش لبس خالص.' },
+      { icon:'🟢', label:'الحل التاني: Java / C++', text:'بتستخدم <span class="hl hl-g">Most Closely Nested Rule</span>: الـ <span class="hl hl-y">else</span> بيروح لأقرب <span class="hl hl-b">if</span> لسه مفيهوش <span class="hl hl-y">else</span>.' },
+      { icon:'⚠️', label:'تنبيه مهم', text:'في FORTRAN ممنوع تكتب if-statement في <span class="hl hl-r">سطر واحد</span> — لازم كل if يتكتب بشكله الكامل مع then و end if، وإلا يكون <span class="hl hl-r">Syntax Error</span> بصرف النظر عن قيم المتغيرات.' }
+    ],
+    basmoga: [
+      'لو شفت كل if جواه end if → دي FORTRAN (Bracketing Keywords)، مفيش Dangling-Else أصلاً.',
+      'Java و C++ معندهموش Bracketing Keywords — بيستخدموا Most Closely Nested Rule بس.',
+      'FORTRAN هي اللغة الوحيدة اللي مفيهاش Dangling-Else problem من الأساس.'
+    ],
+    extra: {
+      type:'table',
+      rows:[
+        ['اللغة','الحل','الاسم'],
+        ['FORTRAN','كل if له end if يقفله','Bracketing Keywords'],
+        ['Java / C++','الـ else بيروح لأقرب if مفيهوش else لسه','Most Closely Nested Rule']
+      ]
+    }
+  },
+  {
+    name: 'Most Closely Nested Rule',
+    icon: '🟪',
+    color: '#a78bfa',
+    qCount: 7,
+    keyPoints: [
+      { icon:'🟨', label:'القاعدة الذهبية', text:'الـ <span class="hl hl-y">else</span> بياخده <span class="hl hl-g">أقرب if</span> قبله <span class="hl hl-r">لسه مالوش else</span> — يعني لما تشوف else، اطلع لفوق وأول if تقابله مالوش else، ده بتاعه!' },
+      { icon:'1️⃣', label:'خطوة 1', text:'اكتب كل الأقواس <span class="hl hl-b">{ }</span> الصريحة حسب الترتيب من <span class="hl hl-g">الداخل للخارج</span>.' },
+      { icon:'2️⃣', label:'خطوة 2', text:'كل <span class="hl hl-y">else</span> يروح لأقرب <span class="hl hl-b">{</span> لسه مقفول من غير else.' },
+      { icon:'3️⃣', label:'خطوة 3', text:'نفذ الكود طبيعي بعد ما تحدد <span class="hl hl-g">الـ blocks</span> كاملة.' },
+      { icon:'🟣', label:'حالة 3 شروط متداخلة', text:'لو عندك if(A) if(B) if(C) X; else Y; else Z; → <span class="hl hl-g">الـ else الأول (الأقرب)</span> بيروح للشرط <span class="hl hl-b">C</span> الداخلي، و <span class="hl hl-y">الـ else التاني</span> بيروح للشرط <span class="hl hl-b">B</span>، والشرط <span class="hl hl-r">A</span> هو بوابة الدخول بس.' }
+    ],
+    basmoga: [
+      'لو الشرط الأول (الخارجي) مش متحقق → كل ما جواه يبقى متروح بدون أي تنفيذ، والمتغير يفضل على قيمته الأصلية.',
+      'في 3 شروط متداخلة: else الأول للأقرب (C)، else التاني للأبعد (B)، A بوابة دخول بس.',
+      'لو الشرطين الكبار والصغير كلهم true → نفذ القيمة الأولى من الجوه مباشرة.',
+      'لو الشرط الكبير true والصغير false → روح على else الشرط الصغير مباشرة، متبصش للشرط التالت لو موجود.'
+    ],
+    extra:null
+  },
+  {
+    name: 'Leftmost Derivation & Ambiguity',
+    icon: '🟩',
+    color: '#22d3a5',
+    qCount: 2,
+    keyPoints: [
+      { icon:'🟦', label:'قواعد Leftmost Derivation', text:'في كل خطوة، دور على <span class="hl hl-g">أول Non-terminal من الشمال</span> في السترينج واستبدله بقاعدة <span class="hl hl-b">واحدة بس</span>، وكرر.' },
+      { icon:'⚠️', label:'تحذير مهم', text:'لو استبدلت Non-terminal <span class="hl hl-r">مش الأول من الشمال</span> → الـ derivation <span class="hl hl-r">غلط</span> حتى لو وصلت لنفس السترينج النهائية!' },
+      { icon:'🔴', label:'الجرامر Ambiguous', text:'لو السترينج ليها <span class="hl hl-r">derivation صحيحين مختلفين</span> (يوصلوا لنفس النتيجة بطريقتين مختلفتين) → ده معناه إن الجرامر <span class="hl hl-r">Ambiguous (غامضة)</span>.' },
+      { icon:'🟢', label:'الجرامر المُصححة (Unambiguous)', text:'بتفرّق بين <span class="hl hl-g">m (matched)</span> = if كامل وله else، و <span class="hl hl-y">um (unmatched)</span> = if من غير else لسه.' }
+    ],
+    basmoga: [
+      'لو استبدلوا Non-terminal على اليمين قبل اللي على الشمال → كسروا قاعدة Leftmost، يبقى الاختيار غلط.',
+      'الجرامر الأصلية (stmt → ifstmt | other) ليها derivations متعددة لنفس السترينج → Ambiguous.',
+      'الجرامر المصححة باستخدام m و um بتحل مشكلة الـ Ambiguity.'
+    ],
+    extra:{
+      type:'table',
+      rows:[
+        ['Derivation','يبدأ بقاعدة','الـ else بياخده'],
+        ['A','(4) أول حاجة','if(0) — الخارجي'],
+        ['B','(3) أول حاجة','if(1) — الداخلي']
+      ]
+    }
+  },
+  {
+    name: 'Syntax Trees vs Parse Trees',
+    icon: '🟧',
+    color: '#fb923c',
+    qCount: 4,
+    keyPoints: [
+      { icon:'🟢', label:'الفرق الأساسي', text:'الـ <span class="hl hl-g">syntax tree</span> هو <span class="hl hl-b">نسخة مبسطة</span> من الـ parse tree، وعادة يحتوي بس على <span class="hl hl-y">Operands و Operators</span>.' },
+      { icon:'🟢', label:'احفظها كده', text:'<span class="hl hl-g">Syntax = simplified Parse</span> — العكس (Parse مبسط من Syntax) <span class="hl hl-r">غلط</span> تماماً.' },
+      { icon:'1️⃣', label:'استراتيجية الحل - خطوة 1', text:'رتب العمليات من <span class="hl hl-g">الأعلى أولوية</span> للأقل.' },
+      { icon:'2️⃣', label:'استراتيجية الحل - خطوة 2', text:'ابدأ بالعملية الأعلى أولوية وحطها في <span class="hl hl-b">أعمق نقطة</span> في الشجرة.' },
+      { icon:'3️⃣', label:'استراتيجية الحل - خطوة 3', text:'اطلع لفوق بالعمليات الأقل أولوية بالتدريج، وتذكر إن العمليات في نفس المستوى تُبنى من <span class="hl hl-y">الشمال لليمين</span>.' },
+      { icon:'🟢', label:'ترتيب الأولوية الشامل', text:'<span class="hl hl-g">^</span> هو الأعلى، يليه <span class="hl hl-b">* و /</span> في الوسط (نفس المستوى)، وأخيراً <span class="hl hl-y">+ و -</span> الأقل (نفس المستوى، من الشمال لليمين).' }
+    ],
+    basmoga: [
+      'الأعمق = الأقوى (أعلى أولوية). لو عمليتين في نفس المستوى، الشجرة تتبني من الشمال لليمين.',
+      'لو شفت + أو - نازلة تحت * أو ^ في الشجرة → ده غلط، لأنها أقل أولوية ولازم تكون أقرب للـ Root.',
+      'افتكر دايماً: Syntax tree = simplified Parse tree، مش العكس.'
+    ],
+    extra:{
+      type:'table',
+      rows:[
+        ['','Parse Tree','Syntax Tree'],
+        ['المحتوى','كل التفاصيل (Non-terminals, terminals, أقواس...)','بس Operands و Operators'],
+        ['الحجم','أكبر وأكثر تفصيلاً','مبسط'],
+        ['العلاقة','الأصل','نسخة مبسطة من Parse Tree']
+      ]
+    }
+  }
+];
+
+const questions = [
+  // Topic 0: Dangling-Else (4 questions)
+  {
+    sec:0, type:'Multiple Choice',
+    q:'Which of the following grammars represent the if-statement in FORTRAN?',
+    opts:[
+      'A. stmt → if-stmt | other<br>&nbsp;&nbsp;&nbsp;&nbsp;if-stmt → if(exp) then stmt end if | if(exp) then stmt else stmt end if',
+      'B. stmt → if-stmt<br>&nbsp;&nbsp;&nbsp;&nbsp;if-stmt → if(exp) then stmt end if | if(exp) then stmt else stmt end if',
+      'C. stmt → if-stmt | other<br>&nbsp;&nbsp;&nbsp;&nbsp;if-stmt → if(exp) stmt | if(exp) stmt else stmt'
+    ],
+    ans:0,
+    hint:'B غلط: مفيهاش stmt → other (Base case)، فمش قادرة تنتج سترينج من terminals بس. C غلط: مفيهاش الكلمات then و end if اللي FORTRAN بتستخدمها. A ✅ فيها كل المطلوب.'
+  },
+  {
+    sec:0, type:'True or False',
+    q:'Java and C++ use "bracketing keywords" to associate the else-part with the required if-statement.',
+    opts:['A. True','B. False'],
+    ans:1,
+    hint:'بريكتنج كي وردز (end if) دي خاصة بـ FORTRAN بس! جافا و C++ بيستخدموا Most Closely Nested Rule.'
+  },
+  {
+    sec:0, type:'Multiple Choice',
+    q:'In FORTRAN, you have the following code written on a single line:<br><code>x = -5; y = -1; z = 2<br>if (x > 0) then if(y < 0) then z=3 else z=4 end if end if</code><br>What is the final value of z?',
+    opts:[
+      'A. z = 3',
+      'B. z = 4',
+      'C. z = 2',
+      'D. Compiler will display an error message'
+    ],
+    ans:3,
+    hint:'في FORTRAN ممنوع تكتب if-statement في سطر واحد! لازم كل if يتكتب بشكله الكامل مع then و end if كل واحد في مكانه. بصرف النظر عن قيم x,y — السطر ده غلط نحويًا (Syntax Error) من الأساس.'
+  },
+  {
+    sec:0, type:'Multiple Choice',
+    q:'The Dangling-Else problem does NOT occur in which of the following languages?',
+    opts:[
+      'A. Does not occur in C++',
+      'B. Does not occur in Java',
+      'C. Does not occur in FORTRAN',
+      'D. None of the above'
+    ],
+    ans:2,
+    hint:'FORTRAN عندها Bracketing Keywords (end if) → كل else له if محدد بوضوح، يعني المشكلة مش موجودة فيها أصلاً. بس في Java/C++ المشكلة موجودة فعلاً وبتُحل بـ Most Closely Nested Rule.'
+  },
+
+  // Topic 1: Most Closely Nested Rule (7 questions)
+  {
+    sec:1, type:'Multiple Choice',
+    q:'In the following code:<br><code>int x = 5, y = 4, z = 7;<br>if (x < 0) if (y == 4) z=9; else z = 11;</code><br>What is the final value of z?',
+    opts:['A. z = 7','B. z = 9','C. z = 11','D. z = 0'],
+    ans:0,
+    hint:'كل الشرط الكبير (x < 0) مش متحقق (x=5)، فمفيش حاجة جوه الـ { } الكبيرة هتنفذ، و z تفضل على قيمتها الأصلية = 7.'
+  },
+  {
+    sec:1, type:'Multiple Choice',
+    q:'In the following code:<br><code>int a = 2, b = -1, c = 10;<br>if (a > 1) if (b > 0) c=5; else c = 13;</code><br>What is the final value of c?',
+    opts:['A. c = 5','B. c = 10','C. c = 13','D. c = 0'],
+    ans:2,
+    hint:'الشرط الكبير a>1 ✅ → نفذ جواه. الشرط الصغير b>0 ❌ (-1>0 غلط) → نفذ الـ else بتاعه، يعني c = 13.'
+  },
+  {
+    sec:1, type:'Multiple Choice',
+    q:'In the following code:<br><code>int p = 10, q = 15, r = 20;<br>if (p > 3) if (q < 20) r = 25; else r = 35;</code><br>What is the final value of r?',
+    opts:['A. r = 20','B. r = 25','C. r = 35','D. r = 0'],
+    ans:1,
+    hint:'الشرطين الاتنين متحققين (p>3 ✅ و q<20 ✅) → نفذ القيمة الأولى مباشرة، يعني r = 25.'
+  },
+  {
+    sec:1, type:'Multiple Choice',
+    q:'In the following code:<br><code>int a=2, b=3, c=4, d=5;<br>if (a > 0) if (b < 0) if(c == 4) d = 7; else d = 8; else d = 9;</code><br>What is the final value of d?',
+    opts:['A. d = 7','B. d = 8','C. d = 5','D. d = 9'],
+    ans:3,
+    hint:'الشرط الأول a>0 ✅ دخلنا. الشرط التاني b<0 ❌ (3<0 غلط) → روح على else بتاعه مباشرة (d=9). متبصش حتى للشرط التالت c==4 — هو جوه بلوك تاني خالص!'
+  },
+  {
+    sec:1, type:'Multiple Choice',
+    q:'In the following code:<br><code>int o=-1, p=4, q=19, r=10;<br>if (o < 0) if (p < 5) if(q < 10) r = 20; else r = 30; else r = 40;</code><br>What is the final value of r?',
+    opts:['A. r = 20','B. r = 40','C. r = 30','D. r = 10'],
+    ans:2,
+    hint:'الشرطين الكبار ✅✅ (o<0 و p<5) → دخلنا للداخل. الشرط الصغير q<10 ❌ (19<10 غلط) → نفذ else بتاعه مباشرة، يعني r = 30.'
+  },
+  {
+    sec:1, type:'Multiple Choice',
+    q:'In the following code:<br><code>int s=3, t=6, v=9, w=12;<br>if (s > 1) if (t < 10) if(v > 5) w = 13; else w = 14; else w = 15;</code><br>What is the final value of w?',
+    opts:['A. w = 15','B. w = 13','C. w = 14','D. w = 12'],
+    ans:1,
+    hint:'الثلاث شروط كلها ✅ (s>1 و t<10 و v>5) → نفذ القيمة الأولى من الجوه مباشرة، يعني w = 13.'
+  },
+  {
+    sec:1, type:'Multiple Choice',
+    q:'In the following code:<br><code>int e=-1, f=-2, g=4, h=9;<br>if (e > 0) if (f < 0) if(g < 5) h = 10; else h = 11; else h = 12;</code><br>What is the final value of h?',
+    opts:['A. h = 9','B. h = 10','C. h = 11','D. h = 12'],
+    ans:0,
+    hint:'الشرط الأول لوحده كفاية! e > 0 غلط (e=-1)، فالكتلة الكبيرة كلها متروحة بدون تنفيذ، و h تفضل على قيمتها الأصلية = 9.'
+  },
+
+  // Topic 2: Leftmost Derivation & Ambiguity (2 questions)
+  {
+    sec:2, type:'Multiple Choice',
+    q:'Given the following grammar:<br><code>stmt → ifstmt | other       (1)(2)<br>ifstmt → if(exp) stmt        (3)<br>ifstmt → if(exp) stmt else stmt (4)<br>exp → 0 | 1                  (5)(6)</code><br>The string <code>if(0) if(1) other else other</code> has derivation A (starts with rule 4, the else associates with the outer if(0)) and derivation B (starts with rule 3, the else associates with the inner if(1)). Both A and B are valid. What does this mean?',
+    opts:[
+      'A. This grammar is Unambiguous',
+      'B. Only derivation B is correct',
+      'C. All of the above',
+      'D. This grammar is Context-Free only'
+    ],
+    ans:2,
+    hint:'السترينج if(0) if(1) other else other ليها derivation صحيحين مختلفين (A و B) → معناه الجرامر Ambiguous (غامضة).'
+  },
+  {
+    sec:2, type:'Multiple Choice',
+    q:'Given the corrected (Unambiguous) grammar:<br><code>s → m | um           (1)(2)<br>m → if(e) m else m | other  (3)(4)<br>um → if(e) s | if(e) m else um  (5)(6)<br>e → 0 | 1            (7)(8)</code><br>Which choice applies the Leftmost Derivation correctly?',
+    opts:[
+      'A. Replace the leftmost m first at every step',
+      'B. Replace the rightmost m before the leftmost',
+      'C. Replace any m in any order as long as the final result is correct',
+      'D. There is no difference between leftmost and rightmost'
+    ],
+    ans:0,
+    hint:'الجرامر دي بتفرّق بين m (matched) = if كامل وله else، و um (unmatched) = if من غير else لسه. في B و C استبدلوا الـ Non-terminal اللي على اليمين قبل اللي على الشمال → كسروا قاعدة Leftmost. الصحيح هو استبدال leftmost m أولاً.'
+  },
+
+  // Topic 3: Syntax Trees vs Parse Trees (4 questions)
+  {
+    sec:3, type:'Multiple Choice',
+    q:'Which of the following statements is true about the difference between a Syntax Tree and a Parse Tree?<br>1) A syntax tree is a simplified version of the parse tree.<br>2) A syntax tree usually contains only Operands and Operators.<br>3) A parse tree contains all the details (Non-terminals, terminals, parentheses).',
+    opts:['A. Statement 1 only','B. Statement 2 only','C. All of the above','D. None of the above'],
+    ans:2,
+    hint:'الثلاث عبارات كلها صحيحة: الـ syntax tree هو نسخة مبسطة من الـ parse tree (Syntax = simplified Parse)، ويحتوي بس على Operands و Operators، بينما الـ parse tree يحتوي على كل التفاصيل.'
+  },
+  {
+    sec:3, type:'Multiple Choice',
+    q:'Which of the following statements correctly describes the relationship between a Syntax Tree and a Parse Tree?',
+    opts:[
+      'A. A parse tree is a simplified version of the syntax tree',
+      'B. A syntax tree is a simplified version of the parse tree',
+      'C. Syntax tree and parse tree are exactly the same thing',
+      'D. Neither tree contains operators'
+    ],
+    ans:1,
+    hint:'افتكر: Syntax = simplified Parse. العكس (Parse مبسط من Syntax) غلط تماماً.'
+  },
+  {
+    sec:3, type:'Multiple Choice',
+    q:'For the expression <code>2^4 + 1*5</code>, which syntax tree correctly represents it according to operator precedence (^ highest ← * middle ← + lowest)?',
+    opts:[
+      'A. ((2^4)+1) * 5',
+      'B. (2^(4+1)) * 5',
+      'C. (2^4) + (1*5)'
+    ],
+    ans:2,
+    hint:'ترتيب الأولوية: ^ (أعلى) ← * (وسط) ← + (أقل). الناتج الصحيح هو (2^4) + (1*5). في الاختيارين A و B الـ + نزل تحت * و ^ — وده عكس المطلوب تمامًا، لأن + المفروض يكون أقل عمق (أقرب للـ Root).'
+  },
+  {
+    sec:3, type:'Multiple Choice',
+    q:'For the expression <code>3 + 2^4/8 - 1</code>, which syntax tree correctly represents it according to operator precedence (^ highest ← / middle ← + and - lowest, left to right)?',
+    opts:[
+      'A. (3 + ((2^4)/8)) - 1',
+      'B. ((3+2)^(4/8)) - 1',
+      'C. (3 + (2^(4/8))) - 1'
+    ],
+    ans:0,
+    hint:'ترتيب الأولوية: ^ (أعلى) ← / (وسط) ← + و - (أقل، من الشمال لليمين). الناتج الصحيح: (3 + ((2^4)/8)) - 1. لأن + و - في نفس المستوى، الشجرة بتتبني من الشمال لليمين، فـ -1 بياخد آخر مكان (أقرب للـ Root).'
+  }
+];
+
+/* ===================== STARS BACKGROUND ===================== */
+const canvas = document.getElementById('stars');
+const ctx = canvas.getContext('2d');
+let starsArr = [];
+function resizeCanvas(){
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  starsArr = [];
+  const count = Math.floor((canvas.width*canvas.height)/9000);
+  for(let i=0;i<count;i++){
+    starsArr.push({
+      x: Math.random()*canvas.width,
+      y: Math.random()*canvas.height,
+      r: Math.random()*1.4+.3,
+      a: Math.random(),
+      d: (Math.random()*0.015)+0.003,
+      dir: Math.random()>0.5?1:-1
+    });
+  }
+}
+function drawStars(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  for(const s of starsArr){
+    s.a += s.d*s.dir;
+    if(s.a<=0.05||s.a>=1) s.dir*=-1;
+    ctx.beginPath();
+    ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
+    ctx.fillStyle = `rgba(255,255,255,${s.a})`;
+    ctx.fill();
+  }
+  requestAnimationFrame(drawStars);
+}
+resizeCanvas();
+drawStars();
+window.addEventListener('resize',resizeCanvas);
+
+/* ===================== NAVIGATION ===================== */
+function goTo(screenId){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.add('hidden'));
+  document.getElementById(screenId).classList.remove('hidden');
+  if(screenId==='screen-map') renderMap();
+}
+
+/* ===================== STATS ===================== */
+document.getElementById('stat-questions').textContent = questions.length;
+document.getElementById('stat-topics').textContent = topics.length;
+
+/* ===================== SCREEN 2: MAP ===================== */
+function renderMap(){
+  const grid = document.getElementById('map-grid');
+  grid.innerHTML = '';
+  topics.forEach((t,i)=>{
+    const card = document.createElement('div');
+    card.className='topic-card';
+    card.style.borderColor = t.color+'40';
+    card.style.animationDelay = (i*0.12)+'s';
+    card.onclick = ()=>openStudy(i);
+    card.innerHTML = `
+      <div class="top-row">
+        <span class="num">موضوع ${i+1}</span>
+        <span class="ic">${t.icon}</span>
+      </div>
+      <div class="name" style="color:${t.color}">${t.name}</div>
+      <div class="qc">${t.qCount} سؤال</div>
+    `;
+    grid.appendChild(card);
+  });
+}
+
+/* ===================== SCREEN 3: STUDY ===================== */
+function openStudy(topicIndex){
+  const t = topics[topicIndex];
+  const container = document.getElementById('study-content');
+
+  let html = `
+    <div class="study-header">
+      <div class="ic">${t.icon}</div>
+      <div>
+        <div class="name" style="color:${t.color}">${t.name}</div>
+        <div class="qc">${t.qCount} سؤال</div>
+      </div>
+    </div>
+  `;
+
+  t.keyPoints.forEach((kp,idx)=>{
+    html += `
+      <div class="kp-card" style="border-right-color:${t.color}; animation-delay:${idx*0.15}s">
+        <div class="ic">${kp.icon}</div>
+        <div>
+          <div class="label">${kp.label}</div>
+          <div class="text">${kp.text}</div>
+        </div>
+      </div>
+    `;
+  });
+
+  if(t.extra && t.extra.type==='table'){
+    html += '<table class="extra-table">';
+    t.extra.rows.forEach((row,ri)=>{
+      if(ri===0){
+        html += '<tr>'+row.map(c=>`<th>${c}</th>`).join('')+'</tr>';
+      } else {
+        html += '<tr>'+row.map(c=>`<td>${c}</td>`).join('')+'</tr>';
+      }
+    });
+    html += '</table>';
+  }
+
+  html += `
+    <div class="basmoga-box">
+      <div class="bh">👆 البصموجة</div>
+      <ul>${t.basmoga.map(b=>`<li>${b}</li>`).join('')}</ul>
+    </div>
+    <div class="study-actions">
+      <button class="btn btn-primary" onclick="startTopicQuiz(${topicIndex})">جرب أسئلة الموضوع ده 🎯</button>
+      <button class="btn btn-secondary" onclick="goTo('screen-map')">رجوع للخريطة</button>
+    </div>
+  `;
+
+  container.innerHTML = html;
+  goTo('screen-study');
+}
+
+/* ===================== SCREEN 3 alt: QUICK SUMMARY ===================== */
+function openQuickSummary(){
+  const container = document.getElementById('study-content');
+  let html = `
+    <div class="study-header">
+      <div class="ic">⚡</div>
+      <div>
+        <div class="name" style="color:var(--yellow)">ملخص سريع — كل البصموجات</div>
+        <div class="qc">${topics.length} مواضيع</div>
+      </div>
+    </div>
+  `;
+  topics.forEach((t,idx)=>{
+    html += `
+      <div class="basmoga-box" style="animation-delay:${idx*0.1}s">
+        <div class="bh">${t.icon} ${t.name}</div>
+        <ul>${t.basmoga.map(b=>`<li>${b}</li>`).join('')}</ul>
+      </div>
+    `;
+  });
+  html += `
+    <div class="study-actions">
+      <button class="btn btn-secondary" onclick="goTo('screen-home')">🏠 الرئيسية</button>
+    </div>
+  `;
+  container.innerHTML = html;
+  goTo('screen-study');
+}
+
+/* ===================== QUIZ LOGIC ===================== */
+let quizQueue = [];
+let currentQIndex = 0;
+let score = 0;
+let answered = false;
+let lastSectionShown = -1;
+let quizMode = 'full'; // 'full' or 'topic'
+let quizTopicIndex = null;
+
+function startFullQuiz(){
+  quizMode='full';
+  quizQueue = questions.map((q,i)=>i);
+  currentQIndex = 0;
+  score = 0;
+  lastSectionShown = -1;
+  document.getElementById('score-display').textContent = '0';
+  goTo('screen-quiz');
+  showSectionTransition(questions[quizQueue[0]].sec, ()=>renderQuestion());
+}
+
+function startTopicQuiz(topicIndex){
+  quizMode='topic';
+  quizTopicIndex = topicIndex;
+  quizQueue = questions.map((q,i)=>i).filter(i=>questions[i].sec===topicIndex);
+  currentQIndex = 0;
+  score = 0;
+  lastSectionShown = -1;
+  document.getElementById('score-display').textContent = '0';
+  goTo('screen-quiz');
+  renderQuestion();
+}
+
+function exitQuiz(){
+  goTo('screen-home');
+}
+
+function showSectionTransition(secIndex, callback){
+  const t = topics[secIndex];
+  const trans = document.getElementById('section-transition');
+  document.getElementById('st-ic').textContent = t.icon;
+  document.getElementById('st-name').textContent = t.name;
+  trans.classList.add('show');
+  setTimeout(()=>{
+    trans.classList.remove('show');
+    setTimeout(callback, 500);
+  }, 1300);
+  lastSectionShown = secIndex;
+}
+
+function renderQuestion(){
+  answered = false;
+  const qIdx = quizQueue[currentQIndex];
+  const q = questions[qIdx];
+  const t = topics[q.sec];
+
+  // progress
+  const progress = (currentQIndex/quizQueue.length)*100;
+  document.getElementById('progress-fill').style.width = progress+'%';
+  document.getElementById('topic-badge').textContent = t.icon+' '+t.name;
+  document.getElementById('topic-badge').style.color = t.color;
+
+  const container = document.getElementById('q-card-container');
+  container.innerHTML = `
+    <div class="q-card">
+      <div class="q-pill">${q.type}</div>
+      <div class="q-text">${q.q}</div>
+      <div class="options" id="options-list"></div>
+      <div class="quiz-basmoga" id="quiz-basmoga">
+        <div class="bh">👆 البصموجة</div>
+        <p>${q.hint}</p>
+      </div>
+      <div class="next-btn-wrap">
+        <button class="btn btn-primary next-btn" id="next-btn" onclick="nextQuestion()">التالي ←</button>
+      </div>
+    </div>
+  `;
+
+  const optsList = document.getElementById('options-list');
+  q.opts.forEach((opt,idx)=>{
+    const letter = opt.charAt(0); // A/B/C/D
+    const text = opt.slice(2).trim();
+    const div = document.createElement('div');
+    div.className='option';
+    div.dataset.idx = idx;
+    div.innerHTML = `<span class="opt-letter">${letter}</span><span>${text}</span>`;
+    div.onclick = ()=>selectOption(idx, q);
+    optsList.appendChild(div);
+  });
+}
+
+function selectOption(idx, q){
+  if(answered) return;
+  answered = true;
+
+  const options = document.querySelectorAll('#options-list .option');
+  options.forEach(o=>o.classList.add('disabled'));
+
+  const flash = document.getElementById('flash-popup');
+
+  if(idx===q.ans){
+    options[idx].classList.add('correct');
+    score++;
+    document.getElementById('score-display').textContent = score;
+    flash.textContent = '✅ صح!';
+    flash.className = 'flash-popup correct show';
+  } else {
+    options[idx].classList.add('wrong');
+    options[q.ans].classList.add('correct');
+    flash.textContent = '❌ غلط!';
+    flash.className = 'flash-popup wrong show';
+  }
+
+  setTimeout(()=>{ flash.classList.remove('show'); }, 1000);
+
+  // show basmoga hint
+  document.getElementById('quiz-basmoga').classList.add('show');
+
+  // show next button
+  document.getElementById('next-btn').classList.add('show');
+}
+
+function nextQuestion(){
+  currentQIndex++;
+  if(currentQIndex>=quizQueue.length){
+    showResults();
+    return;
+  }
+  const nextQ = questions[quizQueue[currentQIndex]];
+  if(quizMode==='full' && nextQ.sec!==lastSectionShown){
+    showSectionTransition(nextQ.sec, ()=>renderQuestion());
+  } else {
+    renderQuestion();
+  }
+}
+
+/* ===================== SCREEN 5: RESULTS ===================== */
+function showResults(){
+  document.getElementById('progress-fill').style.width='100%';
+  const total = quizQueue.length;
+  const pct = Math.round((score/total)*100);
+  const wrong = total-score;
+
+  document.getElementById('result-score').textContent = `${score}/${total}`;
+  document.getElementById('result-pct').textContent = `${pct}%`;
+  document.getElementById('rc-correct').textContent = score;
+  document.getElementById('rc-wrong').textContent = wrong;
+  document.getElementById('rc-pct').textContent = `${pct}%`;
+
+  let emoji, msg;
+  if(pct===100){ emoji='🏆'; msg='PERFECT! 🏆'; }
+  else if(pct>=80){ emoji='🥇'; msg='ممتاز! 🥇'; }
+  else if(pct>=60){ emoji='👍'; msg='كويس! 👍'; }
+  else if(pct>=40){ emoji='📚'; msg='ذاكر تاني 📚'; }
+  else { emoji='😅'; msg='راجع المحاضرة 😅'; }
+
+  document.getElementById('result-emoji').textContent = emoji;
+  document.getElementById('result-msg').textContent = msg;
+
+  goTo('screen-results');
+
+  if(pct>=60){
+    launchConfetti();
+  }
+}
+
+function retryQuiz(){
+  if(quizMode==='full'){
+    startFullQuiz();
+  } else {
+    startTopicQuiz(quizTopicIndex);
+  }
+}
+
+/* ===================== CONFETTI ===================== */
+function launchConfetti(){
+  const colors = ['#6c63ff','#22d3a5','#f43f5e','#fde047','#a78bfa','#fb923c'];
+  for(let i=0;i<60;i++){
+    setTimeout(()=>{
+      const c = document.createElement('div');
+      c.className='confetti';
+      c.style.left = Math.random()*100+'vw';
+      c.style.background = colors[Math.floor(Math.random()*colors.length)];
+      c.style.animationDuration = (Math.random()*1.5+1.8)+'s';
+      c.style.opacity = Math.random()*0.6+0.4;
+      document.body.appendChild(c);
+      setTimeout(()=>c.remove(), 3600);
+    }, i*30);
+  }
+}
+</script>
+
+</body>
+</html>
